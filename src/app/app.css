@@ -1,0 +1,11 @@
+/* Small additions for MVP elements the design prototype's CSS does not cover. */
+.grow{flex:1}
+.err{background:var(--erb,#FDECEC);color:var(--er);border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:.9rem}
+.empty{border:1px dashed var(--l);border-radius:var(--r);padding:28px;text-align:center;color:var(--t2,#5B6485)}
+.sb form button{background:none;border:0;color:#C5CAE6;font:inherit;padding:10px 12px;border-radius:10px;cursor:pointer;width:100%;text-align:left}
+.sb form button:hover{background:#ffffff12;color:#fff}
+
+/* Login panel: centre the logo (requested). */
+.au aside .lg{align-self:center;justify-content:center}
+.au aside .lg{font-size:2.2rem;gap:16px}
+.au aside .lg img{height:84px;width:auto}

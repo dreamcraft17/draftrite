@@ -1,5 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { MAX_DEVICES } from "@/lib/device";
+import PhoneVerify from "@/components/PhoneVerify";
+import { isFlagOn } from "@/lib/phone";
 
 export default async function Settings() {
   const supabase = await createClient();
@@ -8,9 +10,17 @@ export default async function Settings() {
     .select("id,label,last_seen")
     .order("last_seen", { ascending: false });
 
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data: profile } = user
+    ? await supabase.from("profiles").select("phone,phone_verified_at").eq("id", user.id).maybeSingle()
+    : { data: null };
+
   return (
     <>
       <div className="ph"><h1>Account</h1></div>
+      {isFlagOn() && (
+        <PhoneVerify initialPhone={profile?.phone ?? ""} verified={!!profile?.phone_verified_at} />
+      )}
       <div className="card">
         <h3>Devices ({devices?.length ?? 0}/{MAX_DEVICES})</h3>
         <ul style={{ listStyle: "none", padding: 0, marginTop: 8 }}>

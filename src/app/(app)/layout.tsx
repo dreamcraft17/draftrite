@@ -22,7 +22,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     redirect("/login");
   }
 
-  const initial = (user.phone ?? "?").slice(-2);
+  const initial = (user.email ?? user.phone ?? "?").slice(0, 1).toUpperCase();
 
   return (
     <>
@@ -38,7 +38,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </aside>
 
       <div className="ct">
-        <div className="top"><span className="av" title={user.phone ?? ""}>{initial}</span></div>
+        <div className="top"><span className="av" title={user.email ?? user.phone ?? ""}>{initial}</span></div>
         <div className="pg">{children}</div>
       </div>
 

@@ -2,6 +2,8 @@ import { createClient } from "@/lib/supabase/server";
 import { MAX_DEVICES } from "@/lib/device";
 import PhoneVerify from "@/components/PhoneVerify";
 import { isFlagOn } from "@/lib/phone";
+import EmailVerify from "@/components/EmailVerify";
+import { isEmailFlagOn } from "@/lib/mailer";
 
 export default async function Settings() {
   const supabase = await createClient();
@@ -12,12 +14,15 @@ export default async function Settings() {
 
   const { data: { user } } = await supabase.auth.getUser();
   const { data: profile } = user
-    ? await supabase.from("profiles").select("phone,phone_verified_at").eq("id", user.id).maybeSingle()
+    ? await supabase.from("profiles").select("phone,phone_verified_at,email,email_verified_at").eq("id", user.id).maybeSingle()
     : { data: null };
 
   return (
     <>
       <div className="ph"><h1>Account</h1></div>
+      {isEmailFlagOn() && (
+        <EmailVerify initialEmail={profile?.email ?? ""} verified={!!profile?.email_verified_at} />
+      )}
       {isFlagOn() && (
         <PhoneVerify initialPhone={profile?.phone ?? ""} verified={!!profile?.phone_verified_at} />
       )}

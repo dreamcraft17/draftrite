@@ -8,7 +8,7 @@ const ERR: Record<string, string> = {
   rate_limited: "Too many attempts. Try again in a few minutes.",
   send_failed: "We could not send the email. Try again shortly.",
   wrong_code: "Wrong code. Check the email and try again.",
-  locked: "Too many wrong codes. Request a new code.",
+  locked: "Too many wrong codes. Request a new one.",
   invalid: "This code has expired. Request a new one.",
   invalid_input: "Enter the 6-digit code.",
   unauthorized: "Please log in again.",
@@ -27,47 +27,73 @@ export default function EmailVerify({ initialEmail, verified }: { initialEmail: 
     return { ok: res.ok, json: await res.json().catch(() => ({})) };
   }
 
-  async function request() {
+  async function request(e?: React.FormEvent) {
+    e?.preventDefault();
     setError(""); setBusy(true);
     try {
       const { ok, json } = await post("/api/email-verifications", { email });
-      if (!ok) { setError(ERR[json.error] ?? "Could not start verification."); return; }
+      if (!ok) { setError(ERR[json.error] ?? "Could not send the code."); return; }
       setId(json.id); setCode(""); setStep("code");
     } finally { setBusy(false); }
   }
 
-  async function confirm() {
+  async function confirm(e: React.FormEvent) {
+    e.preventDefault();
     setError(""); setBusy(true);
     try {
       const { ok, json } = await post("/api/email-verifications/confirm", { id, code });
-      if (!ok) { setError(ERR[json.error] ?? "Could not verify the code."); return; }
+      if (!ok) { setError(ERR[json.error] ?? "Could not check the code."); return; }
       setStep("done");
     } finally { setBusy(false); }
   }
 
   return (
-    <div className="card">
-      <h3>Email</h3>
+    <section className="card vf" aria-labelledby="vf-email">
+      <div className="vf-head">
+        <h3 id="vf-email">Email</h3>
+        {step === "done" && <span className="chip vf-chip-ok">Verified</span>}
+      </div>
+
       {step === "done" && (
-        <p className="sm">Verified{email ? `: ${email}` : ""}. <button className="btn" onClick={() => setStep("email")}>Change email</button></p>
+        <>
+          <p className="vf-value">{email}</p>
+          <button type="button" className="vf-link" onClick={() => { setStep("email"); setError(""); }}>Use a different email</button>
+        </>
       )}
+
       {step === "email" && (
-        <>
-          <input type="email" inputMode="email" autoComplete="email" placeholder="you@example.com"
-            value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Email" />{" "}
-          <button className="btn" disabled={busy || !email.trim()} onClick={request}>Send code</button>
-        </>
+        <form onSubmit={request}>
+          <p className="sm" style={{ marginBottom: 14 }}>We will email you a 6-digit code to confirm the address is yours.</p>
+          {error && <div className="err" role="alert">{error}</div>}
+          <div className="vf-row">
+            <label>
+              Email address
+              <input type="email" inputMode="email" autoComplete="email" placeholder="you@example.com"
+                value={email} onChange={(e) => setEmail(e.target.value)} required />
+            </label>
+            <button className="btn bp" disabled={busy || !email.trim()}>{busy ? "Sending..." : "Send code"}</button>
+          </div>
+        </form>
       )}
+
       {step === "code" && (
-        <>
-          <p className="sm">We sent a 6-digit code to {email}. It expires in 10 minutes.</p>
-          <input inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="123456"
-            value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} aria-label="Verification code" />{" "}
-          <button className="btn" disabled={busy || code.length !== 6} onClick={confirm}>Verify</button>{" "}
-          <button className="btn" disabled={busy} onClick={request}>Resend code</button>
-        </>
+        <form onSubmit={confirm}>
+          <p className="sm" style={{ marginBottom: 14 }}>
+            Code sent to <b>{email}</b>. It expires in 10 minutes. Check spam if you do not see it.
+          </p>
+          {error && <div className="err" role="alert">{error}</div>}
+          <label>
+            6-digit code
+            <input className="vf-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="\d{6}"
+              placeholder="000000" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} required autoFocus />
+          </label>
+          <div className="vf-actions">
+            <button className="btn bp" disabled={busy || code.length !== 6}>{busy ? "Checking..." : "Verify email"}</button>
+            <button type="button" className="vf-link" disabled={busy} onClick={() => request()}>Send a new code</button>
+            <button type="button" className="vf-link" onClick={() => { setStep("email"); setError(""); }}>Change email</button>
+          </div>
+        </form>
       )}
-      {error && <p className="sm" role="alert">{error}</p>}
-    </div>
+    </section>
   );
 }

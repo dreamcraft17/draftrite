@@ -9,3 +9,25 @@
 .au aside .lg{align-self:center;justify-content:center}
 .au aside .lg{font-size:2.2rem;gap:16px}
 .au aside .lg img{height:84px;width:auto}
+
+/* Verification cards (Settings): phone via WhatsApp, email via OTP. Tokens come from globals.css. */
+.vf{margin-bottom:16px}
+.vf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.vf-head h3{margin:0}
+.vf .btn,.vf input{min-height:44px}
+.vf .btn:focus-visible{outline:3px solid #7552E855;outline-offset:2px}
+.vf-chip-ok{background:var(--okb);color:#067A55}
+[data-theme=dark] .vf-chip-ok{color:var(--ok)}
+.vf-row{display:flex;gap:10px;align-items:flex-end}
+.vf-row label{flex:1;margin-bottom:0}
+.vf-value{font:600 1.02rem Figtree,system-ui,sans-serif;color:var(--t);overflow-wrap:anywhere;margin:10px 0 14px}
+.vf-code{font:600 1.5rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.4em;text-align:center;font-variant-numeric:tabular-nums;max-width:12ch}
+.vf-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.vf-link{background:none;border:0;padding:0;font:inherit;font-size:.88rem;color:var(--v);cursor:pointer;text-decoration:underline;min-height:44px}
+.vf-wa{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:14px}
+.vf-steps{margin:0;padding-left:20px;display:grid;gap:8px;font-size:.93rem}
+.vf-qr{border:1px solid var(--l);border-radius:var(--r2);padding:8px;background:#fff;line-height:0}
+.vf-time{font-variant-numeric:tabular-nums;font-weight:600;color:var(--t)}
+.vf-note{margin-top:14px;padding:10px 12px;border-left:3px solid var(--warn);background:var(--warnb);border-radius:0 var(--r2) var(--r2) 0;font-size:.88rem;color:var(--t)}
+@media (max-width:700px){.vf-wa{grid-template-columns:1fr}.vf-qr{display:none}}
+@media (max-width:480px){.vf-row{flex-direction:column;align-items:stretch}.vf-row .btn{justify-content:center}}

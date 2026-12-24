@@ -27,6 +27,10 @@ export async function POST(req: Request) {
     db.from("email_verifications").select("id", { count: "exact", head: true }).eq("email", email).gte("created_at", since(15 * 60_000)),
     db.from("email_verifications").select("id", { count: "exact", head: true }).eq("ip_hash", ipHash).gte("created_at", since(60 * 60_000)),
   ]);
+  if (byEmail.error || byIp.error) {
+    console.error("email auth: rate limit query failed", (byEmail.error ?? byIp.error)?.code, (byEmail.error ?? byIp.error)?.message);
+    return NextResponse.json({ error: "server_error" }, { status: 500 });
+  }
   if ((byEmail.count ?? 0) >= EMAIL_LIMIT || (byIp.count ?? 0) >= IP_LIMIT) {
     return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   }
@@ -47,7 +51,10 @@ export async function POST(req: Request) {
   const { error } = await db.from("email_verifications").insert({
     id, user_id: null, email, purpose, code_hmac: emailCodeHmac(id, code), ip_hash: ipHash, expires_at: expiresAt,
   });
-  if (error) return NextResponse.json({ error: "server_error" }, { status: 500 });
+  if (error) {
+    console.error("email auth: insert failed", error.code, error.message);
+    return NextResponse.json({ error: "server_error" }, { status: 500 });
+  }
 
   const sent = await sendEmail({ to: email, ...otpEmail(code), idempotencyKey: `email-auth-${id}` });
   if (!sent) {

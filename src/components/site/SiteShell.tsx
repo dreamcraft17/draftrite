@@ -45,32 +45,39 @@ export function SiteFooter() {
           <Link className="btn bv" href="/login">Get started</Link>
         </div>
       </section>
-      <footer>
-        <div className="w">
-          <div className="g4">
-            <div>
+      <footer className="ft">
+        <div className="ft-bg" data-depth="0" aria-hidden="true" />
+        <div className="ft-glow" data-depth="1" aria-hidden="true" />
+        <div className="ft-rule" data-depth="2" aria-hidden="true" />
+        <div className="w ft-in" data-depth="4">
+          <div className="ft-grid">
+            <div className="ft-brand">
               <Link className="lg" href="/"><img src="/logo.webp" alt="" />Draftrite</Link>
-              <p className="mt"><b style={{ color: "#fff" }}>Research Smarter. Graduate Better.</b></p>
+              <p className="ft-tag">Research Smarter. Graduate Better.</p>
+              <p className="ft-blurb">A guided project co-pilot for final-year students in Nigeria.</p>
             </div>
-            <div>
+            <nav className="ft-col" aria-label="Product">
               <h4>Product</h4>
               <Link href="/features">Features</Link>
               <Link href="/how-it-works">How it works</Link>
               <Link href="/pricing">Pricing</Link>
-            </div>
-            <div>
+            </nav>
+            <nav className="ft-col" aria-label="Company">
               <h4>Company</h4>
               <Link href="/about">About</Link>
               <Link href="/contact">Contact</Link>
               <Link href="/faq">FAQ</Link>
-            </div>
-            <div>
+            </nav>
+            <nav className="ft-col" aria-label="Legal">
               <h4>Legal</h4>
               <Link href="/terms">Terms and Conditions</Link>
               <Link href="/privacy">Privacy Policy</Link>
-            </div>
+            </nav>
           </div>
-          <p className="sm">© 2026 Draftrite. All rights reserved.</p>
+          <div className="ft-bot">
+            <p>© 2026 Draftrite. All rights reserved.</p>
+            <p className="ft-bot-note">Built for Nigerian final-year projects.</p>
+          </div>
         </div>
       </footer>
     </>

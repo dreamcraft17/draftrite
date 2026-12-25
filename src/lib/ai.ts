@@ -1,7 +1,14 @@
 // Server-only OpenAI helper (plain fetch, no SDK). Model comes from OPENAI_MODEL.
 const DEFAULT_MODEL = "gpt-5.4-mini";
 
-export async function chatJson<T>(system: string, user: string): Promise<T> {
+type ChatContent =
+  | string
+  | Array<
+      | { type: "text"; text: string }
+      | { type: "image_url"; image_url: { url: string } }
+    >;
+
+async function completeJson<T>(system: string, user: ChatContent): Promise<T> {
   const key = process.env.OPENAI_API_KEY;
   if (!key) throw new Error("OPENAI_API_KEY is not set");
   const res = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -19,4 +26,19 @@ export async function chatJson<T>(system: string, user: string): Promise<T> {
   if (!res.ok) throw new Error(`OpenAI ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const data = await res.json();
   return JSON.parse(data.choices[0].message.content) as T;
+}
+
+export async function chatJson<T>(system: string, user: string): Promise<T> {
+  return completeJson<T>(system, user);
+}
+
+export async function chatVisionJson<T>(
+  system: string,
+  user: string,
+  image: { mime: string; base64: string },
+): Promise<T> {
+  return completeJson<T>(system, [
+    { type: "text", text: user },
+    { type: "image_url", image_url: { url: `data:${image.mime};base64,${image.base64}` } },
+  ]);
 }

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { chatJson } from "@/lib/ai";
 import { gate } from "@/lib/aiGate";
 import { SECTIONS } from "@/lib/acad";
+import { loadAcademicPrompt } from "@/lib/academic/context";
 
 const GUIDE: Record<string, string> = {
   proposal: "a project proposal: background, statement of the problem, objectives, research questions, scope, and significance",
@@ -20,14 +21,23 @@ export async function POST(req: Request) {
   const g = await gate();
   if ("error" in g) return g.error;
   const { data: p } = await g.supabase
-    .from("projects").select("title,topic,school,department,course,content").eq("id", body.projectId).single();
+    .from("projects").select("id,title,topic,school,department,course,content,intake_id").eq("id", body.projectId).single();
   if (!p) return NextResponse.json({ error: "Project not found" }, { status: 404 });
   try {
+    const academic = await loadAcademicPrompt({
+      userId: g.user.id,
+      school: p.school,
+      department: p.department,
+      projectId: p.id,
+      intakeId: p.intake_id,
+    });
     const out = await chatJson<{ text: string }>(
       "You are a supervisor-style writing coach for a Nigerian final-year student. Draft a starting point the student will edit and own. " +
-        'Use formal academic English, Nigerian context, and clear headings. Reply as JSON: {"text": string} with plain text (no markdown symbols).',
+        'Use formal academic English, Nigerian context, and clear headings. Reply as JSON: {"text": string} with plain text (no markdown symbols). ' +
+        "Follow departmental chapter structure, formatting and supervisor instructions when they are provided.",
       `Write ${GUIDE[key]}.\nTopic: ${p.topic || p.title}\nSchool: ${p.school}\nDepartment: ${p.department}\nCourse: ${p.course}\n` +
-        (key !== "proposal" && p.content?.proposal ? `Approved proposal:\n${String(p.content.proposal).slice(0, 2500)}` : "")
+        (key !== "proposal" && p.content?.proposal ? `Approved proposal:\n${String(p.content.proposal).slice(0, 2500)}\n` : "") +
+        (academic ? `\n${academic}` : ""),
     );
     return NextResponse.json(out);
   } catch (e) {

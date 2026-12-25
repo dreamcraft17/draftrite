@@ -10,7 +10,7 @@ Project co-pilot untuk mahasiswa tingkat akhir Nigeria. Stack: Next.js 15 (App R
 
 1. `npm install`
 2. Salin `.env.example` ke `.env.local`, isi URL + anon key + service role dari Supabase.
-3. Jalankan `supabase/migrations/0001_init.sql` di SQL Editor Supabase.
+3. Jalankan migrasi `supabase/migrations/` berurutan di SQL Editor Supabase, termasuk `0007_academic_knowledge.sql` (tabel + bucket privat `academic-docs`).
 4. Supabase Dashboard > Authentication > Providers > Phone: aktifkan. Untuk MVP internal pakai **Test Phone Numbers and OTPs** (mis. `2348031234567=123456`), jadi tidak butuh penyedia SMS dulu.
 5. `npm run dev`
 
@@ -18,6 +18,7 @@ Project co-pilot untuk mahasiswa tingkat akhir Nigeria. Stack: Next.js 15 (App R
 
 - [x] 1. Scaffold, UI shell, skema + RLS, OTP + batas 2 perangkat
 - [ ] 2. Topik, proposal, editor bab 1-5, batas AI harian
+- [x] Academic Knowledge Collection: chat saat buat project, unggah opsional, ekstraksi, simpan privat, knowledge base bersama setelah consent
 - [ ] 3. Red Pen Fixer
 - [ ] 4. Bab 4 + ekspor .docx + Paystack
 - [ ] 5. Referral dan wallet (ditunda)

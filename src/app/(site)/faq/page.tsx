@@ -9,10 +9,12 @@ const FAQS: [string, string][] = [
   ["Does Draftrite write for me?", "It drafts with you. Tell the co-pilot what you want, read its version next to yours, and approve every edit before it enters your project. Your data, sources and final sign-off stay yours."],
   ["How do I pay?", "A single Project Pass of ₦7,500, paid once. There is no subscription."],
   ["What is free?", "Creating an account, generating topic ideas and reviewing your proposal. You pay when you want to unlock the full project and export."],
-  ["Can I upload a photo of my supervisor’s corrections?", "Yes. Upload a photo or PDF, or paste the comments if your supervisor sent them as text. Red Pen Fixer applies them to your finished work and shows what changed."],
+  ["Do I have to upload my faculty handbook?", "No. When you start a project, Draftrite asks for your guidelines and any supervisor corrections. You can upload, paste, or continue without them."],
+  ["Will other students see my files?", "No. Original files stay private. Only if you opt in do we add an anonymised extract of the notes you approved to the shared knowledge for your school and department."],
+  ["Can I upload a photo of my supervisor’s corrections?", "Yes. During project setup, or later on the project page, you can upload a photo, PDF or Word file, or paste the comments. Draftrite extracts the instructions and uses the notes you approve when it drafts."],
   ["Is there a limit on AI use?", "Yes, a fair-use cap of 10 AI requests per day, so costs stay predictable. It resets every day."],
   ["Why do I log in with my phone number?", "You sign in with a one-time code sent to your phone, with no password to remember. Each account can be used on up to 2 devices."],
-  ["Is my work private?", "Your project is visible only to you. See the Privacy Policy for details."],
+  ["Is my work private?", "Your project and original uploads are visible only to you. Shared academic notes appear only after you approve them and give consent. See the Privacy Policy for details."],
   ["Will it work on a weak connection?", "Draftrite is a mobile-first web app with a low-data design, built for campus networks."],
 ];
 

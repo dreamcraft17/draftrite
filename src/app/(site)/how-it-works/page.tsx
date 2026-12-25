@@ -5,8 +5,8 @@ import { PageHead } from "@/components/site/SiteShell";
 export const metadata: Metadata = { title: "How it works | Draftrite", description: "From a blank page to a corrected project in four steps." };
 
 const STEPS = [
-  ["Choose your school and course", "Pick them from the dropdown lists when you sign up. Draftrite covers 326 universities and 95 departments, so your topic ideas fit your field."],
-  ["Get your topic and proposal", "Generate topic ideas, choose one or type your own, then review the proposal. This part is free, so you can see what you are getting."],
+  ["Choose your school and course", "Pick them from the dropdown lists when you start a project. Draftrite then asks for your faculty guidelines and any supervisor corrections. Upload them in the chat, or continue without them."],
+  ["Get your topic and proposal", "Generate topic ideas using your department and any approved academic notes, choose one, then review the proposal. This part is free, so you can see what you are getting."],
   ["Let the AI write with you", "Give it guidance and it drafts each chapter. You read it, edit it and approve it. Nothing is added to your project without your say-so."],
   ["Fix corrections with Red Pen", "Add your finished work and your supervisor’s comments. Red Pen Fixer applies them and shows the before and after side by side."],
 ];

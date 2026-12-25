@@ -1,12 +1,11 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { getAuth } from "@/lib/auth";
 
 export const DAILY_AI_CAP = 10;
 
 /** Requires a logged-in user and counts one AI call against the daily cap. */
 export async function gate() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { supabase, user } = await getAuth();
   if (!user) return { error: NextResponse.json({ error: "Please log in." }, { status: 401 }) } as const;
   const { data: ok, error } = await supabase.rpc("bump_ai_usage", { cap: DAILY_AI_CAP });
   if (error) return { error: NextResponse.json({ error: error.message }, { status: 500 }) } as const;

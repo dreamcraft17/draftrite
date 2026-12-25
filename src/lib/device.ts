@@ -105,3 +105,16 @@ export async function isDeviceRegistered(supabase: SupabaseClient, userId: strin
     .maybeSingle();
   return !!data;
 }
+
+/** Ban and registration checks in parallel. Used on every app navigation. */
+export async function getDeviceAccess(db: SupabaseClient, userId: string) {
+  const deviceId = await currentDeviceId();
+  if (!deviceId) return "unregistered" as const;
+  const [{ data: banned }, { data: registered }] = await Promise.all([
+    db.from("banned_devices").select("id").eq("user_id", userId).eq("device_id", deviceId).maybeSingle(),
+    db.from("devices").select("id").eq("user_id", userId).eq("device_id", deviceId).maybeSingle(),
+  ]);
+  if (banned) return "banned" as const;
+  if (!registered) return "unregistered" as const;
+  return "ok" as const;
+}

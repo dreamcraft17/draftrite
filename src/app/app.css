@@ -33,6 +33,7 @@
 @media (max-width:480px){.vf-row{flex-direction:column;align-items:stretch}.vf-row .btn{justify-content:center}}
 
 /* App chrome */
+.app-load, .pg > [role=status]{margin:0}
 .top{justify-content:flex-end}
 .top-mail{margin-right:auto;color:var(--m);font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(420px,70%)}
 

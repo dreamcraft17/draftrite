@@ -1,22 +1,21 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { isDeviceBanned, isDeviceRegistered } from "@/lib/device";
+import { getAuth } from "@/lib/auth";
+import { getDeviceAccess } from "@/lib/device";
 import { BottomNav, SideNav } from "@/components/app/AppNav";
 
-export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+async function AppSession({ children }: { children: React.ReactNode }) {
+  const { supabase, user } = await getAuth();
   if (!user) redirect("/login");
 
   // One account, one device. A banned device cannot keep a session.
-  if (await isDeviceBanned(supabase, user.id)) {
+  const access = await getDeviceAccess(supabase, user.id);
+  if (access === "banned") {
     await supabase.auth.signOut();
     redirect("/login?reason=banned");
   }
-  if (!(await isDeviceRegistered(supabase, user.id))) {
+  if (access !== "ok") {
     await supabase.auth.signOut();
     redirect("/login");
   }
@@ -24,6 +23,31 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const email = user.email ?? user.phone ?? "";
   const initial = (email || "?").slice(0, 1).toUpperCase();
 
+  return (
+    <>
+      <div className="top">
+        <span className="top-mail">{email}</span>
+        <span className="av" title={email}>{initial}</span>
+      </div>
+      <div className="pg">{children}</div>
+    </>
+  );
+}
+
+function AppSessionFallback() {
+  return (
+    <>
+      <div className="top">
+        <span className="top-mail">Loading account…</span>
+      </div>
+      <div className="pg">
+        <p className="sm" role="status">Loading…</p>
+      </div>
+    </>
+  );
+}
+
+export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <aside className="sb">
@@ -36,11 +60,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </aside>
 
       <div className="ct">
-        <div className="top">
-          <span className="top-mail">{email}</span>
-          <span className="av" title={email}>{initial}</span>
-        </div>
-        <div className="pg">{children}</div>
+        <Suspense fallback={<AppSessionFallback />}>
+          <AppSession>{children}</AppSession>
+        </Suspense>
       </div>
 
       <BottomNav />

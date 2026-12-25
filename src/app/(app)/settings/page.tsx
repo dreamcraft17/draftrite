@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { getAuth } from "@/lib/auth";
 import { MAX_DEVICES } from "@/lib/device";
 import PhoneVerify from "@/components/PhoneVerify";
 import { isFlagOn } from "@/lib/phone";
@@ -6,20 +6,14 @@ import EmailVerify from "@/components/EmailVerify";
 import { isEmailFlagOn } from "@/lib/mailer";
 
 export default async function Settings() {
-  const supabase = await createClient();
-  const { data: devices } = await supabase
-    .from("devices")
-    .select("id,label,last_seen")
-    .order("last_seen", { ascending: false });
-  const { data: banned } = await supabase
-    .from("banned_devices")
-    .select("id,label,banned_at")
-    .order("banned_at", { ascending: false });
-
-  const { data: { user } } = await supabase.auth.getUser();
-  const { data: profile } = user
-    ? await supabase.from("profiles").select("phone,phone_verified_at,email,email_verified_at").eq("id", user.id).maybeSingle()
-    : { data: null };
+  const { supabase, user } = await getAuth();
+  const [{ data: devices }, { data: banned }, { data: profile }] = await Promise.all([
+    supabase.from("devices").select("id,label,last_seen").order("last_seen", { ascending: false }),
+    supabase.from("banned_devices").select("id,label,banned_at").order("banned_at", { ascending: false }),
+    user
+      ? supabase.from("profiles").select("phone,phone_verified_at,email,email_verified_at").eq("id", user.id).maybeSingle()
+      : Promise.resolve({ data: null }),
+  ]);
 
   return (
     <>

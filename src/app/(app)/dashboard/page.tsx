@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { getAuth } from "@/lib/auth";
 import { SECTIONS, type SectionKey } from "@/lib/acad";
 
 type ProjectRow = {
@@ -46,8 +46,7 @@ function formatWhen(iso: string) {
 }
 
 export default async function Dashboard() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { supabase, user } = await getAuth();
   const [{ data: profile }, { data: projects }] = await Promise.all([
     user
       ? supabase.from("profiles").select("full_name,school,department").eq("id", user.id).maybeSingle()

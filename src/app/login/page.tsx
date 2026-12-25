@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
@@ -19,12 +19,19 @@ const ERRORS: Record<string, string> = {
 export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("login");
-  const [step, setStep] = useState<"email" | "code">("email");
+  const [step, setStep] = useState<"email" | "code" | "takeover">("email");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [vid, setVid] = useState("");
   const [error, setError] = useState("");
+  const [warning, setWarning] = useState("");
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("reason") === "banned") {
+      setError("This device has been banned from this account. Sign in from the device that is currently allowed, or use a different account.");
+    }
+  }, []);
 
   function switchMode(m: Mode) {
     setMode(m);
@@ -62,15 +69,40 @@ export default function LoginPage() {
       setBusy(false);
       return setError(ERRORS[body.error] ?? "Something went wrong. Try again.");
     }
-    const dev = await fetch("/api/auth/device", { method: "POST" });
+    await registerThisDevice(false);
+  }
+
+  async function registerThisDevice(takeover: boolean) {
+    setBusy(true);
+    const dev = await fetch("/api/auth/device", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ takeover }),
+    });
+    const d = await dev.json().catch(() => ({}));
+    if (dev.status === 409 && d.error === "other_device") {
+      setBusy(false);
+      setWarning(d.message ?? "This account is already signed in on another device. If you log in here without logging out there first, the previous device will be banned from this account.");
+      setStep("takeover");
+      return;
+    }
     if (!dev.ok) {
-      const d = await dev.json().catch(() => ({}));
       await createClient().auth.signOut();
       setBusy(false);
+      setStep("email");
       return setError(d.message ?? "Could not register this device.");
     }
     router.replace("/dashboard");
     router.refresh();
+  }
+
+  async function cancelTakeover() {
+    setBusy(true);
+    await createClient().auth.signOut();
+    setBusy(false);
+    setWarning("");
+    setCode("");
+    setStep("email");
   }
 
   return (
@@ -96,6 +128,9 @@ export default function LoginPage() {
                 ? "We email you a 6-digit code. If the address has an account, it arrives within a minute."
                 : "We email a 6-digit code to confirm your address before your account is created."}
             </p>
+            <p className="sm" style={{ margin: "-8px 0 18px" }}>
+              One account, one device. Log out on the other device before you sign in here.
+            </p>
             {error && <div className="err" role="alert">{error}</div>}
             <label>
               Email
@@ -106,7 +141,7 @@ export default function LoginPage() {
             </label>
             <button className="btn bp bl" disabled={busy}>{busy ? "Sending..." : "Send code"}</button>
           </form>
-        ) : (
+        ) : step === "code" ? (
           <form onSubmit={verify}>
             <h3>Enter your code</h3>
             <p className="sm" style={{ margin: "4px 0 18px" }}>
@@ -125,6 +160,20 @@ export default function LoginPage() {
               Change email
             </button>
           </form>
+        ) : (
+          <div>
+            <h3>Another device is signed in</h3>
+            <div className="err" role="alert" style={{ marginTop: 14 }}>{warning}</div>
+            <p className="sm" style={{ margin: "0 0 18px" }}>
+              Continue only if you meant to switch devices. The previous device will be banned and cannot sign in to this account again.
+            </p>
+            <button className="btn bp bl" disabled={busy} onClick={() => void registerThisDevice(true)}>
+              {busy ? "Signing in..." : "Log in here and ban the other device"}
+            </button>
+            <button type="button" className="btn bo bl mt" disabled={busy} onClick={() => void cancelTakeover()}>
+              Cancel
+            </button>
+          </div>
         )}
       </main>
     </div>

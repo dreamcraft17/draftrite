@@ -13,7 +13,7 @@ const FAQS: [string, string][] = [
   ["Will other students see my files?", "No. Original files stay private. Only if you opt in do we add an anonymised extract of the notes you approved to the shared knowledge for your school and department."],
   ["Can I upload a photo of my supervisor’s corrections?", "Yes. During project setup, or later on the project page, you can upload a photo, PDF or Word file, or paste the comments. Draftrite extracts the instructions and uses the notes you approve when it drafts."],
   ["Is there a limit on AI use?", "Yes, a fair-use cap of 10 AI requests per day, so costs stay predictable. It resets every day."],
-  ["Why do I log in with my phone number?", "You sign in with a one-time code sent to your phone, with no password to remember. Each account can be used on up to 2 devices."],
+  ["How do I log in?", "You sign in with your email and a one-time code. Each account can be used on one device at a time. If you sign in on a new device without logging out first, the previous device is banned from the account."],
   ["Is my work private?", "Your project and original uploads are visible only to you. Shared academic notes appear only after you approve them and give consent. See the Privacy Policy for details."],
   ["Will it work on a weak connection?", "Draftrite is a mobile-first web app with a low-data design, built for campus networks."],
 ];

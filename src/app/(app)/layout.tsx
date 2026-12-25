@@ -2,12 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isDeviceRegistered } from "@/lib/device";
-
-const NAV = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/projects", label: "Projects" },
-  { href: "/settings", label: "Account" },
-];
+import { BottomNav, SideNav } from "@/components/app/AppNav";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -22,15 +17,14 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     redirect("/login");
   }
 
-  const initial = (user.email ?? user.phone ?? "?").slice(0, 1).toUpperCase();
+  const email = user.email ?? user.phone ?? "";
+  const initial = (email || "?").slice(0, 1).toUpperCase();
 
   return (
     <>
       <aside className="sb">
         <Link href="/dashboard" className="lg"><img src="/logo.webp" alt="" />Draftrite</Link>
-        {NAV.map((n) => (
-          <Link key={n.href} href={n.href}>{n.label}</Link>
-        ))}
+        <SideNav />
         <div className="grow" />
         <form action="/api/auth/signout" method="post">
           <button type="submit">Log out</button>
@@ -38,15 +32,14 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </aside>
 
       <div className="ct">
-        <div className="top"><span className="av" title={user.email ?? user.phone ?? ""}>{initial}</span></div>
+        <div className="top">
+          <span className="top-mail">{email}</span>
+          <span className="av" title={email}>{initial}</span>
+        </div>
         <div className="pg">{children}</div>
       </div>
 
-      <nav className="bt" aria-label="Menu utama">
-        {NAV.map((n) => (
-          <Link key={n.href} href={n.href}>{n.label}</Link>
-        ))}
-      </nav>
+      <BottomNav />
     </>
   );
 }

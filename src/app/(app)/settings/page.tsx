@@ -33,7 +33,7 @@ export default async function Settings() {
             <li key={d.id} style={{ padding: "10px 0", borderTop: "1px solid var(--l)" }}>
               <span className="sm">{d.label}</span>
               <br />
-              <small className="m">Terakhir aktif {new Date(d.last_seen).toLocaleString("en-NG")}</small>
+              <small className="m">Last active {new Date(d.last_seen).toLocaleString("en-NG")}</small>
             </li>
           ))}
         </ul>

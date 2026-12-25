@@ -32,6 +32,40 @@
 @media (max-width:700px){.vf-wa{grid-template-columns:1fr}.vf-qr{display:none}}
 @media (max-width:480px){.vf-row{flex-direction:column;align-items:stretch}.vf-row .btn{justify-content:center}}
 
+/* App chrome */
+.top{justify-content:flex-end}
+.top-mail{margin-right:auto;color:var(--m);font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(420px,70%)}
+
+/* Dashboard: real project progress, not placeholder stats. */
+.dash{display:grid;gap:18px}
+.dash-kicker{margin:0 0 6px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--v)}
+.dash-hero{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap;padding:22px 24px;border:1px solid var(--l);border-radius:var(--r);background:var(--w);box-shadow:var(--sh)}
+.dash-hero h1{font-size:clamp(1.6rem,3vw,2.1rem);margin:0}
+.dash-lead{margin:10px 0 0;max-width:52ch}
+.dash-hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dash-main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,.8fr);gap:14px;align-items:start}
+.dash-progress h2,.dash-next h2,.dash-empty h2,.dash-list h2{font-size:1.25rem;margin:0 0 6px}
+.dash-meta{margin:0 0 14px}
+.dash-meter{height:8px;border-radius:99px;background:var(--l);overflow:hidden;margin:4px 0 8px}
+.dash-meter i{display:block;height:100%;background:var(--v);border-radius:99px}
+.dash-secs{list-style:none;padding:0;margin:14px 0 0}
+.dash-secs li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--l);font-size:.92rem}
+.dash-next p{margin:0 0 16px}
+.dash-empty{text-align:left}
+.dash-empty p{max-width:54ch;margin:0 0 16px}
+.dash-list ul{list-style:none;padding:0;margin:8px 0 0}
+.dash-list li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--l)}
+.dash-list a{min-width:0}
+.dash-list b{display:block;color:var(--n)}
+.dash-list small{display:block;color:var(--m);margin-top:2px}
+.dash-list .row a{color:var(--v);font-weight:600;font-size:.9rem}
+@media(max-width:900px){
+  .dash-stats,.dash-main{grid-template-columns:1fr}
+  .dash-hero{padding:18px}
+  .top-mail{display:none}
+}
+
 /* Academic knowledge chat on project setup */
 .ak-chat{max-width:720px}
 .ak-log{display:grid;gap:10px;margin-bottom:16px;max-height:42vh;overflow:auto}

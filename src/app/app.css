@@ -35,6 +35,20 @@
 /* App chrome */
 .app-load, .pg > [role=status]{margin:0}
 .top{justify-content:flex-end}
+.ld-bar i{display:block;height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,transparent,var(--v) 35%,var(--n));animation:ld-run 1.05s ease-in-out infinite}
+.ld{display:grid;gap:12px;max-width:420px;padding-top:6px}
+.ld p{margin:0}
+.ld-bar{height:4px;border-radius:99px;background:var(--l);overflow:hidden}
+.ld-skel{display:grid;gap:8px;margin-top:4px}
+.ld-skel span{display:block;height:10px;border-radius:99px;background:var(--l);animation:ld-pulse 1.2s ease-in-out infinite}
+.ld-skel span:nth-child(2){width:78%;animation-delay:.12s}
+.ld-skel span:nth-child(3){width:54%;animation-delay:.24s}
+@keyframes ld-run{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+@keyframes ld-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .ld-bar i,.ld-skel span{animation:none}
+  .ld-bar i{width:100%;transform:none;background:var(--v)}
+}
 .top-mail{margin-right:auto;color:var(--m);font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(420px,70%)}
 
 /* Dashboard: real project progress, not placeholder stats. */

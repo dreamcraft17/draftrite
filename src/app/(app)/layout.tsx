@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { getAuth } from "@/lib/auth";
 import { getDeviceAccess } from "@/lib/device";
 import { BottomNav, SideNav } from "@/components/app/AppNav";
+import { AppLoading } from "@/components/app/AppLoading";
 
 async function AppSession({ children }: { children: React.ReactNode }) {
   const { supabase, user } = await getAuth();
@@ -38,10 +39,10 @@ function AppSessionFallback() {
   return (
     <>
       <div className="top">
-        <span className="top-mail">Loading account…</span>
+        <span className="top-mail">Loading account</span>
       </div>
       <div className="pg">
-        <p className="sm" role="status">Loading…</p>
+        <AppLoading label="Loading account" />
       </div>
     </>
   );

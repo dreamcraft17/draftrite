@@ -1,5 +1,5 @@
-export default function AppLoading() {
-  return (
-    <p className="sm" role="status">Loading…</p>
-  );
+import { AppLoading } from "@/components/app/AppLoading";
+
+export default function Loading() {
+  return <AppLoading />;
 }

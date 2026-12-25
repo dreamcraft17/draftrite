@@ -1,31 +1,34 @@
 # DraftRite
 
 > **Author:** Dozer
-> **Date:** 2026-12-23
-> **Status:** MVP internal, belum production
+> **Date:** 2026-12-25
+> **Status:** Internal MVP, not production-ready
 
-Project co-pilot untuk mahasiswa tingkat akhir Nigeria. Stack: Next.js 15 (App Router, TypeScript) di Vercel, Supabase (Postgres + Auth).
+Project co-pilot for final-year students in Nigeria. Stack: Next.js 15 (App Router, TypeScript) on Vercel, Supabase (Postgres + Auth).
 
-## Setup lokal
+## Local setup
 
 1. `npm install`
-2. Salin `.env.example` ke `.env.local`, isi URL + anon key + service role dari Supabase.
-3. Jalankan migrasi `supabase/migrations/` berurutan di SQL Editor Supabase, termasuk `0007_academic_knowledge.sql` (tabel + bucket privat `academic-docs`).
-4. Supabase Dashboard > Authentication > Providers > Phone: aktifkan. Untuk MVP internal pakai **Test Phone Numbers and OTPs** (mis. `2348031234567=123456`), jadi tidak butuh penyedia SMS dulu.
+2. Copy `.env.example` to `.env.local`. Fill in the Supabase URL, anon key, and service role key. Email login also needs `RESEND_API_KEY`, `EMAIL_FROM`, and `PHONE_CODE_HMAC_KEY`. AI drafts need `OPENAI_API_KEY`; `OPENAI_MODEL` is optional.
+3. Run `supabase/migrations/` in order in the Supabase SQL Editor, through `0010_banned_devices.sql`. `0007_academic_knowledge.sql` adds the academic tables and the private `academic-docs` bucket.
+4. Students sign in with an email one-time code. Set `EMAIL_VERIFY_ENABLED=true` only if you also want the optional email check on the Account page.
 5. `npm run dev`
 
-## Tahap
+Other scripts: `npm run typecheck`, `npm run build`, `npm start`.
 
-- [x] 1. Scaffold, UI shell, skema + RLS, OTP + batas 2 perangkat
-- [ ] 2. Topik, proposal, editor bab 1-5, batas AI harian
-- [x] Academic Knowledge Collection: chat saat buat project, unggah opsional, ekstraksi, simpan privat, knowledge base bersama setelah consent
+## Stages
+
+- [x] 1. Scaffold, UI shell, schema + RLS, email OTP + one-device limit
+- [x] 2. Topics, proposal, chapter 1-5 editor, daily AI cap (10 requests)
+- [x] Academic Knowledge Collection: chat during project setup, optional upload, extraction, private save, shared knowledge base after consent
 - [ ] 3. Red Pen Fixer
-- [ ] 4. Bab 4 + ekspor .docx + Paystack
-- [ ] 5. Referral dan wallet (ditunda)
+- [ ] 4. Chapter 4 data tools, `.docx` export, and Paystack
+- [ ] 5. Referral and wallet (deferred)
 
-## Catatan keamanan
+Chapter 4 can already be drafted in the editor. The remaining Chapter 4 work is the data tools, export, and payment.
 
-- `projects.status` dan kolom profil dikunci lewat grant per kolom. `unlocked` hanya bisa diset service role.
-- Batas perangkat dicek di server (`src/lib/device.ts`) saat login dan di layout aplikasi.
-- Service role key hanya dipakai di route server, jangan diawali `NEXT_PUBLIC_`.
-# draftrite
+## Security notes
+
+- `projects.status` and locked profile columns are restricted with column grants. `unlocked` can only be set by the service role.
+- The one-device limit is checked on the server (`src/lib/device.ts`) at login and in the app layout. A forced login on another device bans the previous device.
+- The service role key is used only in server routes. Never prefix it with `NEXT_PUBLIC_`.

@@ -27,21 +27,27 @@ const STEPS = [
   ["Share only with consent", "If you opt in, an anonymised copy of the notes you approved can join the shared knowledge for your school and department. You can withdraw."],
 ];
 
-const CHANGES: [string, string][] = [
-  ["A topic that ignores faculty rules", "Topics that follow your department"],
-  ["Chapter order guessed from a template", "Structure taken from your handbook"],
-  ["Supervisor comments retyped by hand", "Corrections extracted from the marked pages"],
-  ["Each student’s notes stay with that student", "Optional anonymised notes for the same school and department"],
+const WITHOUT = [
+  "A topic that ignores faculty rules",
+  "Chapter order guessed from a template",
+  "Supervisor comments retyped by hand",
+  "Each student’s notes stay with that student",
+];
+
+const WITH = [
+  "Topics that follow your department",
+  "Structure taken from your handbook",
+  "Corrections extracted from the marked pages",
+  "Optional anonymised notes for the same school and department",
 ];
 
 export default function Page() {
   return (
     <>
-      <section className="ab-hero">
-        <div className="ab-wash" data-depth="0" aria-hidden="true" />
-        <div className="w ab-hero-grid">
-          <div className="ab-copy" data-depth="4">
-            <p className="ab-eye">Company</p>
+      <section className="lp-hero">
+        <div className="w hero2">
+          <div>
+            <span className="kick"><i></i>Company</span>
             <h1>We start with the documents your department already uses.</h1>
             <p className="lead">
               Draftrite is a guided project co-pilot for final-year students in Nigeria.
@@ -53,73 +59,83 @@ export default function Page() {
               <Link className="btn bv" href="/login">Get my topic</Link>
               <Link className="btn bo" href="/contact">Write to us</Link>
             </div>
+            <ul className="lp-pills">
+              <li>Upload in the chat</li>
+              <li>Skip if you have none</li>
+              <li>Share only with consent</li>
+            </ul>
           </div>
 
-          <figure className="ab-sheet" data-depth="3">
-            <figcaption>Asked when you start a project</figcaption>
-            <div className="ab-paper">
-              <p className="ab-paper-kicker">Project setup chat</p>
+          <div className="win" style={{ width: "100%" }}>
+            <div className="wb"><i></i><i></i><i></i><span className="wt">draftrite / project setup</span></div>
+            <div className="wmain">
+              <p className="ml">Asked when you start a project</p>
               {QUESTIONS.map((item) => (
-                <div className="ab-ask" key={item.n}>
-                  <p className="ab-ask-n">{item.n}</p>
-                  <p className="ab-ask-q">{item.q}</p>
-                  <p className="ab-ask-a">{item.a}</p>
+                <div className="tk" key={item.n} style={{ flexDirection: "column", alignItems: "flex-start" }}>
+                  <span>
+                    {item.q}
+                    <small>{item.a}</small>
+                  </span>
+                  <span className="chip">Optional</span>
                 </div>
               ))}
             </div>
-          </figure>
-        </div>
-      </section>
-
-      <section className="sec ab-sec" id="why">
-        <div className="w ab-wrap">
-          <p className="ab-eye">Why we ask</p>
-          <h2>A generic AI does not know your faculty rules.</h2>
-          <p className="m">
-            Final-year projects fail in ordinary ways: the topic ignores the department,
-            the chapter order is wrong, and the supervisor returns pages covered in red
-            pen. Those rules already live in the handbook and in the corrections you
-            received. Draftrite asks for them instead of guessing.
-          </p>
-          <p className="m mt">
-            The goal is an academic co-pilot that gets more useful from real student
-            work: your faculty notes for your project first, and, only with consent,
-            anonymised notes that later students in the same department can use.
-          </p>
-
-          <div className="ab-ledger" role="table" aria-label="Guessing faculty rules compared with using approved notes">
-            <div className="ab-ledger-head" role="row">
-              <span role="columnheader">Without the documents</span>
-              <span role="columnheader">With notes you approve</span>
-            </div>
-            {CHANGES.map(([before, after]) => (
-              <div className="ab-ledger-row" role="row" key={before}>
-                <span role="cell">{before}</span>
-                <span role="cell">{after}</span>
-              </div>
-            ))}
           </div>
         </div>
       </section>
 
-      <section className="sec alt ab-sec" id="how">
-        <div className="w ab-wrap">
-          <p className="ab-eye">How collection works</p>
-          <h2>Upload, approve, or skip. The project still starts.</h2>
-          <ol className="ab-rules">
+      <section className="lp-sec">
+        <div className="w">
+          <div className="lp-hd">
+            <span className="lp-eye">Why we ask</span>
+            <h2>A generic AI does not know your faculty rules.</h2>
+            <p className="lead">
+              Final-year projects fail in ordinary ways: the topic ignores the department,
+              the chapter order is wrong, and the supervisor returns pages covered in red
+              pen. Those rules already live in the handbook and in the corrections you
+              received. Draftrite asks for them instead of guessing.
+            </p>
+          </div>
+          <div className="cmp">
+            <div>
+              <h3>Without the documents</h3>
+              <ul>
+                {WITHOUT.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h3>With notes you approve</h3>
+              <ul>
+                {WITH.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="lp-sec alt">
+        <div className="w">
+          <div className="lp-hd">
+            <span className="lp-eye">How collection works</span>
+            <h2>Upload, approve, or skip. The project still starts.</h2>
+            <p className="lead">
+              The goal is an academic co-pilot that gets more useful from real student
+              work: your faculty notes for your project first, and, only with consent,
+              anonymised notes that later students in the same department can use.
+            </p>
+          </div>
+          <ol className="lp-steps">
             {STEPS.map(([t, d], i) => (
               <li key={t}>
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </div>
+                <b>{String(i + 1).padStart(2, "0")}</b>
+                <h3>{t}</h3>
+                <p>{d}</p>
               </li>
             ))}
           </ol>
-          <div className="ab-end">
-            <p>Original files stay private. Shared academic notes need your approval and your consent. See the <Link href="/privacy">Privacy Policy</Link> for the detail.</p>
+          <div className="row mt2">
             <Link className="btn bv" href="/login">Get my topic</Link>
+            <Link className="btn bo" href="/privacy">Read the Privacy Policy</Link>
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { SECTIONS, type SectionKey } from "@/lib/acad";
+import { ProjectSources } from "@/components/academic/ProjectSources";
 
 export default function ProjectEditor() {
   const { id } = useParams<{ id: string }>();
@@ -64,6 +65,7 @@ export default function ProjectEditor() {
           <button className="btn bv" onClick={approve} disabled={!draft.trim()}>Approve and save</button>
         </div>
       </div>
+      <ProjectSources projectId={id} />
     </>
   );
 }

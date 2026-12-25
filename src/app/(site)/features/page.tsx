@@ -6,6 +6,7 @@ export const metadata: Metadata = { title: "Features | Draftrite", description: 
 
 const FEATURES = [
   { t: "Topic Generator", d: "Pick your school, department and course from the lists and get topic ideas that fit your field. Choose one or type your own, then review the proposal built from it." },
+  { t: "Academic Knowledge Collection", d: "During project setup, Draftrite asks for your faculty guidelines and any supervisor corrections. Upload or paste them in the chat, or continue without them. Approved notes guide your drafts. With consent, anonymised extracts help students in the same department." },
   { t: "AI Project Writer", d: "The AI drafts your proposal and all five chapters from your topic. Tell it what to focus on, how formal to be and how long to write, then read, rewrite and approve every section." },
   { t: "Red Pen Fixer", d: "Give it your finished work and your supervisor’s comments, from a photo, a file or a pasted WhatsApp message. It turns them into tasks, applies the corrections and shows what changed.", hl: true },
   { t: "Chapter 4 data and tables", d: "Turn your results into clear tables and write-ups, with the formula named and the working shown so your examiner can reproduce it." },

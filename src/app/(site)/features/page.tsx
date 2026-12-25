@@ -1,58 +1,152 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHead } from "@/components/site/SiteShell";
 
-export const metadata: Metadata = { title: "Features | Draftrite", description: "Everything between topic and submission: AI writer, Red Pen Fixer, library, progress tracking and Word export." };
+export const metadata: Metadata = {
+  title: "Features | Draftrite",
+  description:
+    "During project creation, Draftrite asks for faculty guidelines and supervisor corrections, then uses the notes you approve.",
+};
 
-const FEATURES = [
-  { t: "Topic Generator", d: "Pick your school, department and course from the lists and get topic ideas that fit your field. Choose one or type your own, then review the proposal built from it." },
-  { t: "Academic Knowledge Collection", d: "During project setup, Draftrite asks for your faculty guidelines and any supervisor corrections. Upload or paste them in the chat, or continue without them. Approved notes guide your drafts. With consent, anonymised extracts help students in the same department." },
-  { t: "AI Project Writer", d: "The AI drafts your proposal and all five chapters from your topic. Tell it what to focus on, how formal to be and how long to write, then read, rewrite and approve every section." },
-  { t: "Red Pen Fixer", d: "Give it your finished work and your supervisor’s comments, from a photo, a file or a pasted WhatsApp message. It turns them into tasks, applies the corrections and shows what changed.", hl: true },
-  { t: "Chapter 4 data and tables", d: "Turn your results into clear tables and write-ups, with the formula named and the working shown so your examiner can reproduce it." },
-  { t: "Research Library", d: "Keep your sources and references in one place, tagged to the chapter that uses them and formatted in APA 7." },
-  { t: "Progress Tracking", d: "See every chapter’s progress, pending corrections and deadlines at a glance, so you know whether you are on track." },
-  { t: "Word Export", d: "When every chapter is ready, export a clean, print-ready .docx in the format Nigerian universities expect." },
+const CONTENTS = [
+  ["01", "Ask in the chat", "#ask"],
+  ["02", "Read and store", "#store"],
+  ["03", "Shared knowledge", "#share"],
+  ["04", "What this improves", "#benefits"],
 ];
 
-const PRINCIPLES = [
-  ["You guide it", "Set the focus, tone and length before the AI writes anything."],
-  ["You approve everything", "Nothing enters your project until you have read and accepted it."],
-  ["Your work is private", "Your project is visible only to you."],
+const QUESTIONS = [
+  {
+    n: "01",
+    q: "Do you have your university or departmental project guidelines, handbook or approved chapter structure?",
+    a: "If yes, upload them directly in the chat.",
+  },
+  {
+    n: "02",
+    q: "Have you received any supervisor corrections or instructions?",
+    a: "If yes, upload the feedback or corrected document.",
+  },
+];
+
+const STORE = [
+  ["Analyse the upload", "Draftrite reads the handbook, chapter structure, or supervisor feedback and extracts the academic details that matter for your project."],
+  ["Keep it with your project", "The approved notes are stored securely and linked to your university, department and project."],
+  ["Continue if you have nothing to upload", "If you do not have the guidelines or corrections yet, you can still start the project."],
+];
+
+const BENEFITS = [
+  ["More accurate guidance", "Topic ideas and chapter drafts can follow the rules in your own faculty documents, not a generic template."],
+  ["Department requirements", "Chapter order, formatting and citation notes from your handbook stay attached to the project."],
+  ["Supervisor corrections", "Feedback you upload becomes instructions the co-pilot can use when it helps you fix the work."],
+  ["A growing knowledge base", "Approved, anonymised notes, shared only with consent, help later students in the same school and department."],
 ];
 
 export default function Page() {
   return (
     <>
-      <PageHead
-        kicker="Product"
-        title="Everything between topic and submission"
-        lead="Draftrite is a guided co-pilot for final-year projects. It drafts with you, fixes what your supervisor flags, and gets the document ready to print."
-      />
-      <section className="sec">
-        <div className="w">
-          <div className="g3">
-            {FEATURES.map((f) => (
-              <div className="card" key={f.t} style={f.hl ? { borderColor: "var(--v)" } : undefined}>
-                <h3>{f.t}</h3>
-                <p className="m">{f.d}</p>
-              </div>
-            ))}
+      <section className="fe-hero">
+        <div className="fe-wash" data-depth="0" aria-hidden="true" />
+        <div className="w fe-hero-grid">
+          <div className="fe-copy" data-depth="4">
+            <p className="fe-eye">Product</p>
+            <h1>Academic Knowledge Collection</h1>
+            <p className="lead">
+              When you create a project, Draftrite asks for the academic documents you
+              already have. Upload them in the chat, or continue without them. The goal
+              is an academic AI that improves through real student work.
+            </p>
+            <div className="row">
+              <Link className="btn bv" href="/login">Get my topic</Link>
+              <Link className="btn bo" href="/how-it-works">See how it works</Link>
+            </div>
           </div>
+
+          <nav className="fe-toc" data-depth="3" aria-label="Features on this page">
+            <p className="fe-toc-kicker">Contents</p>
+            <ol>
+              {CONTENTS.map(([n, label, href]) => (
+                <li key={href}>
+                  <a href={href}>
+                    <span>{n}</span>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </div>
       </section>
-      <section className="sec alt">
-        <div className="w">
-          <h2>The AI helps. The project stays yours.</h2>
-          <p className="lead m">Draftrite is a co-pilot, not copy-and-paste. Your data, your sources and your final sign-off stay with you.</p>
-          <div className="g3">
-            {PRINCIPLES.map(([t, d]) => (
-              <div className="card" key={t}><h3>{t}</h3><p className="m">{d}</p></div>
+
+      <section className="sec fe-sec" id="ask">
+        <div className="w fe-wrap">
+          <p className="fe-eye">01 · Ask in the chat</p>
+          <h2>Two questions, asked while the project is being created.</h2>
+          <p className="m">
+            Draftrite does not wait for you to hunt through settings. During project
+            creation it asks for the handbook first, then for any supervisor corrections.
+          </p>
+          <ol className="fe-asks">
+            {QUESTIONS.map((item) => (
+              <li key={item.n}>
+                <span>{item.n}</span>
+                <div>
+                  <p>{item.q}</p>
+                  <small>{item.a}</small>
+                </div>
+              </li>
             ))}
-          </div>
-          <div className="row mt2">
+          </ol>
+        </div>
+      </section>
+
+      <section className="sec alt fe-sec" id="store">
+        <div className="w fe-wrap">
+          <p className="fe-eye">02 · Read and store</p>
+          <h2>Extract the useful notes. Keep the originals private.</h2>
+          <ol className="fe-tools">
+            {STORE.map(([t, d], i) => (
+              <li key={t}>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="sec fe-sec" id="share">
+        <div className="w fe-wrap">
+          <p className="fe-eye">03 · Shared knowledge</p>
+          <h2>Only approved, anonymised notes, and only with consent.</h2>
+          <p className="m">
+            After you approve an extract, Draftrite can ask whether an anonymised copy
+            may join the shared academic knowledge for your school and department. Your
+            name, contact details and the original file stay out. Sharing is optional.
+            You can keep everything private and still use Draftrite.
+          </p>
+        </div>
+      </section>
+
+      <section className="sec alt fe-sec" id="benefits">
+        <div className="w fe-wrap">
+          <p className="fe-eye">04 · What this improves</p>
+          <h2>Guidance that follows your department, and a record that can grow.</h2>
+          <ol className="fe-tools">
+            {BENEFITS.map(([t, d], i) => (
+              <li key={t}>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="fe-end">
+            <p>Start with your school and course. Upload what you have, or continue without the files.</p>
             <Link className="btn bv" href="/login">Get my topic</Link>
-            <Link className="btn bo" href="/how-it-works">See how it works</Link>
           </div>
         </div>
       </section>

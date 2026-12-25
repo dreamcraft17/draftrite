@@ -1,13 +1,10 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { getAuth } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { BANNED_MESSAGE, DEVICE_COOKIE, TAKEOVER_WARNING, registerDevice } from "@/lib/device";
 
 export async function POST(req: Request) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getAuth();
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
   const body = (await req.json().catch(() => null)) as { takeover?: unknown } | null;

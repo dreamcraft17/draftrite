@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { getAuth } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function requireUser() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { supabase, user } = await getAuth();
   if (!user) return { error: NextResponse.json({ error: "Please log in." }, { status: 401 }) } as const;
   return { supabase, user, admin: createAdminClient() } as const;
 }

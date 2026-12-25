@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "About | Draftrite", description: "Dr
 const OLD = ["Rejected topics", "Messy red-pen notes", "Statistics panic", "₦40,000+ writer fees"];
 const NEW = ["Fast supervisor approval", "Instant fixes", "Auto-built tables", "Print-ready .docx"];
 const RULES = [
-  ["One student, one device", "Phone sign-in with a limit on devices keeps accounts personal."],
+  ["One student, one device", "Email sign-in with a one-device limit keeps accounts personal."],
   ["Free hook, paid export", "Try the topic and proposal first. Pay once per project."],
   ["You approve every edit", "A co-pilot, not copy-and-paste."],
   ["Fair-use AI caps", "Predictable costs, so we can keep the price low."],

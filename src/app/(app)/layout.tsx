@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { isDeviceRegistered } from "@/lib/device";
+import { isDeviceBanned, isDeviceRegistered } from "@/lib/device";
 import { BottomNav, SideNav } from "@/components/app/AppNav";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -11,7 +11,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  // The 2-device limit is checked on the server, not only at login.
+  // One account, one device. A banned device cannot keep a session.
+  if (await isDeviceBanned(supabase, user.id)) {
+    await supabase.auth.signOut();
+    redirect("/login?reason=banned");
+  }
   if (!(await isDeviceRegistered(supabase, user.id))) {
     await supabase.auth.signOut();
     redirect("/login");

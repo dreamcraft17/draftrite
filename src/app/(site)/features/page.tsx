@@ -7,13 +7,6 @@ export const metadata: Metadata = {
     "During project creation, Draftrite asks for faculty guidelines and supervisor corrections, then uses the notes you approve.",
 };
 
-const CONTENTS = [
-  ["01", "Ask in the chat", "#ask"],
-  ["02", "Read and store", "#store"],
-  ["03", "Shared knowledge", "#share"],
-  ["04", "What this improves", "#benefits"],
-];
-
 const QUESTIONS = [
   {
     n: "01",
@@ -43,11 +36,10 @@ const BENEFITS = [
 export default function Page() {
   return (
     <>
-      <section className="fe-hero">
-        <div className="fe-wash" data-depth="0" aria-hidden="true" />
-        <div className="w fe-hero-grid">
-          <div className="fe-copy" data-depth="4">
-            <p className="fe-eye">Product</p>
+      <section className="lp-hero">
+        <div className="w hero2">
+          <div>
+            <span className="kick"><i></i>Product</span>
             <h1>Academic Knowledge Collection</h1>
             <p className="lead">
               When you create a project, Draftrite asks for the academic documents you
@@ -58,95 +50,117 @@ export default function Page() {
               <Link className="btn bv" href="/login">Get my topic</Link>
               <Link className="btn bo" href="/how-it-works">See how it works</Link>
             </div>
+            <ul className="lp-pills">
+              <li>Asked during project creation</li>
+              <li>Upload is optional</li>
+              <li>Original files stay private</li>
+            </ul>
           </div>
 
-          <nav className="fe-toc" data-depth="3" aria-label="Features on this page">
-            <p className="fe-toc-kicker">Contents</p>
-            <ol>
-              {CONTENTS.map(([n, label, href]) => (
-                <li key={href}>
-                  <a href={href}>
-                    <span>{n}</span>
-                    {label}
-                  </a>
-                </li>
+          <div className="win" style={{ width: "100%" }}>
+            <div className="wb"><i></i><i></i><i></i><span className="wt">draftrite / project setup</span></div>
+            <div className="wmain">
+              <p className="ml">Two questions in the chat</p>
+              {QUESTIONS.map((item) => (
+                <div className="tk" key={item.n} style={{ flexDirection: "column", alignItems: "flex-start" }}>
+                  <span>
+                    {item.q}
+                    <small>{item.a}</small>
+                  </span>
+                  <span className="chip">{item.n}</span>
+                </div>
               ))}
-            </ol>
-          </nav>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="sec fe-sec" id="ask">
-        <div className="w fe-wrap">
-          <p className="fe-eye">01 · Ask in the chat</p>
-          <h2>Two questions, asked while the project is being created.</h2>
-          <p className="m">
-            Draftrite does not wait for you to hunt through settings. During project
-            creation it asks for the handbook first, then for any supervisor corrections.
-          </p>
-          <ol className="fe-asks">
+      <section className="lp-sec" id="ask">
+        <div className="w">
+          <div className="lp-hd">
+            <span className="lp-eye">Ask in the chat</span>
+            <h2>Two questions, asked while the project is being created.</h2>
+            <p className="lead">
+              Draftrite does not wait for you to hunt through settings. During project
+              creation it asks for the handbook first, then for any supervisor corrections.
+            </p>
+          </div>
+          <ol className="lp-steps">
             {QUESTIONS.map((item) => (
               <li key={item.n}>
-                <span>{item.n}</span>
-                <div>
-                  <p>{item.q}</p>
-                  <small>{item.a}</small>
-                </div>
+                <b>{item.n}</b>
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="sec alt fe-sec" id="store">
-        <div className="w fe-wrap">
-          <p className="fe-eye">02 · Read and store</p>
-          <h2>Extract the useful notes. Keep the originals private.</h2>
-          <ol className="fe-tools">
+      <section className="lp-sec alt" id="store">
+        <div className="w">
+          <div className="lp-hd">
+            <span className="lp-eye">Read and store</span>
+            <h2>Extract the useful notes. Keep the originals private.</h2>
+          </div>
+          <ol className="lp-steps">
             {STORE.map(([t, d], i) => (
               <li key={t}>
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </div>
+                <b>{String(i + 1).padStart(2, "0")}</b>
+                <h3>{t}</h3>
+                <p>{d}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="sec fe-sec" id="share">
-        <div className="w fe-wrap">
-          <p className="fe-eye">03 · Shared knowledge</p>
-          <h2>Only approved, anonymised notes, and only with consent.</h2>
-          <p className="m">
-            After you approve an extract, Draftrite can ask whether an anonymised copy
-            may join the shared academic knowledge for your school and department. Your
-            name, contact details and the original file stay out. Sharing is optional.
-            You can keep everything private and still use Draftrite.
-          </p>
+      <section className="lp-sec" id="share">
+        <div className="w">
+          <div className="lp-hd">
+            <span className="lp-eye">Shared knowledge</span>
+            <h2>Only approved, anonymised notes, and only with consent.</h2>
+            <p className="lead">
+              After you approve an extract, Draftrite can ask whether an anonymised copy
+              may join the shared academic knowledge for your school and department. Your
+              name, contact details and the original file stay out. Sharing is optional.
+              You can keep everything private and still use Draftrite.
+            </p>
+          </div>
+          <div className="lp-trust">
+            <div>
+              <h3>You approve the extract</h3>
+              <p>Only notes you accept can be used for your drafts or considered for sharing.</p>
+            </div>
+            <div>
+              <h3>Original files stay private</h3>
+              <p>Uploads stay linked to your university, department and project.</p>
+            </div>
+            <div>
+              <h3>Consent can be withdrawn</h3>
+              <p>Shared academic notes need your approval and your consent.</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="sec alt fe-sec" id="benefits">
-        <div className="w fe-wrap">
-          <p className="fe-eye">04 · What this improves</p>
-          <h2>Guidance that follows your department, and a record that can grow.</h2>
-          <ol className="fe-tools">
+      <section className="lp-sec alt" id="benefits">
+        <div className="w">
+          <div className="lp-hd">
+            <span className="lp-eye">What this improves</span>
+            <h2>Guidance that follows your department, and a record that can grow.</h2>
+          </div>
+          <div className="lp-bento">
             {BENEFITS.map(([t, d], i) => (
-              <li key={t}>
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </div>
-              </li>
+              <article className={`lp-f${i === 0 || i === 3 ? " lp-w2" : ""}${i === 3 ? " lp-dark" : ""}`} key={t}>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </article>
             ))}
-          </ol>
-          <div className="fe-end">
-            <p>Start with your school and course. Upload what you have, or continue without the files.</p>
+          </div>
+          <div className="row mt2">
             <Link className="btn bv" href="/login">Get my topic</Link>
+            <Link className="btn bo" href="/about">Read about Draftrite</Link>
           </div>
         </div>
       </section>

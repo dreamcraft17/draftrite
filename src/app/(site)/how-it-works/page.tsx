@@ -26,28 +26,26 @@ export default function Page() {
         title="From a blank page to a corrected project"
         lead="Four steps. You stay in charge of every one."
       />
-      <section className="sec">
+      <section className="lp-sec lp-first">
         <div className="w">
-          <div className="g4">
+          <ol className="lp-steps">
             {STEPS.map(([t, d], i) => (
-              <div className="card" key={t}>
-                <span className="chip">Step {i + 1}</span>
-                <h3 className="mt">{t}</h3>
-                <p className="m">{d}</p>
-              </div>
+              <li key={t}><b>Step {i + 1}</b><h3>{t}</h3><p>{d}</p></li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
-      <section className="sec alt">
+      <section className="lp-sec alt">
         <div className="w">
-          <h2>How supervisor feedback becomes fixes</h2>
-          <p className="lead m">Example: a margin note that says “Weak. Expand and cite.” becomes an expanded, cited paragraph that you approve.</p>
-          <div className="g4">
-            {RED_PEN.map(([t, d], i) => (
-              <div className="card" key={t}><span className="chip">{i + 1}</span><h3 className="mt">{t}</h3><p className="m">{d}</p></div>
-            ))}
+          <div className="lp-hd">
+            <h2>How supervisor feedback becomes fixes</h2>
+            <p className="lead">Example: a margin note that says “Weak. Expand and cite.” becomes an expanded, cited paragraph that you approve.</p>
           </div>
+          <ol className="lp-steps">
+            {RED_PEN.map(([t, d], i) => (
+              <li key={t}><b>{i + 1}</b><h3>{t}</h3><p>{d}</p></li>
+            ))}
+          </ol>
           <div className="row mt2">
             <Link className="btn bv" href="/login">Get my topic</Link>
             <Link className="btn bo" href="/pricing">See pricing</Link>

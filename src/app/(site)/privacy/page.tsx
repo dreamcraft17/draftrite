@@ -18,11 +18,13 @@ export default function Page() {
   return (
     <>
       <PageHead kicker="Legal" title="Privacy Policy" lead="Last updated: 25 December 2026. Draft for the MVP, pending legal review." />
-      <section className="sec">
-        <div className="w" style={{ maxWidth: 760 }}>
-          {SECTIONS.map(([h, p]) => (
-            <div key={h} className="mt2"><h2>{h}</h2><p className="m">{p}</p></div>
-          ))}
+      <section className="lp-sec lp-first">
+        <div className="w">
+          <div className="lp-legal">
+            {SECTIONS.map(([h, p]) => (
+              <div key={h}><h2>{h}</h2><p>{p}</p></div>
+            ))}
+          </div>
         </div>
       </section>
     </>

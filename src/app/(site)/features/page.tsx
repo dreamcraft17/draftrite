@@ -57,12 +57,12 @@ export default function Page() {
             </ul>
           </div>
 
-          <div className="win" style={{ width: "100%" }}>
+          <div className="win win-full">
             <div className="wb"><i></i><i></i><i></i><span className="wt">draftrite / project setup</span></div>
             <div className="wmain">
               <p className="ml">Two questions in the chat</p>
               {QUESTIONS.map((item) => (
-                <div className="tk" key={item.n} style={{ flexDirection: "column", alignItems: "flex-start" }}>
+                <div className="tk lp-ask" key={item.n}>
                   <span>
                     {item.q}
                     <small>{item.a}</small>
@@ -152,7 +152,7 @@ export default function Page() {
           </div>
           <div className="lp-bento">
             {BENEFITS.map(([t, d], i) => (
-              <article className={`lp-f${i === 0 || i === 3 ? " lp-w2" : ""}${i === 3 ? " lp-dark" : ""}`} key={t}>
+              <article className={`lp-f lp-w2${i === 3 ? " lp-dark" : ""}`} key={t}>
                 <h3>{t}</h3>
                 <p>{d}</p>
               </article>

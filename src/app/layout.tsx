@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./app.css";
+import "./site.css";
 
 export const metadata: Metadata = {
   title: "Research Smarter. Graduate Better. | Draftrite",

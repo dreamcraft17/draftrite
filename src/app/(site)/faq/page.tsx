@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHead } from "@/components/site/SiteShell";
+import FaqItem from "@/components/site/FaqItem";
 
 export const metadata: Metadata = { title: "FAQ | Draftrite", description: "Answers to common questions about Draftrite, payment, privacy and Red Pen Fixer." };
 
@@ -39,40 +41,29 @@ export default function Page() {
   let n = 0;
   return (
     <>
-      <section className="faq-hero">
-        <div className="faq-bg" data-depth="0" aria-hidden="true" />
-        <div className="faq-glow" data-depth="1" aria-hidden="true" />
-        <div className="faq-mark" data-depth="2" aria-hidden="true">?</div>
-        <div className="w faq-hero-in" data-depth="4">
-          <span className="kick"><i></i>Questions</span>
-          <h1>Questions, answered.</h1>
-          <p className="lead">Cannot find what you need? Send us a message and we will get back to you.</p>
-          <nav className="faq-jump" aria-label="FAQ topics">
-            {GROUPS.map((g) => (
-              <a key={g.id} href={`#${g.id}`}>{g.label}</a>
-            ))}
-          </nav>
-        </div>
-      </section>
+      <PageHead
+        kicker="Questions"
+        title="Questions, answered."
+        lead="Cannot find what you need? Send us a message and we will get back to you."
+      >
+        <nav className="faq-jump" aria-label="FAQ topics">
+          {GROUPS.map((g) => (
+            <a key={g.id} href={`#${g.id}`}>{g.label}</a>
+          ))}
+        </nav>
+      </PageHead>
 
-      <section className="sec faq-sec">
-        <div className="w faq-wrap">
+      <section className="lp-sec lp-first">
+        <div className="w">
           {GROUPS.map((g) => (
             <div className="faq-group" id={g.id} key={g.id}>
               <h2>{g.label}</h2>
-              {g.items.map(([q, a]) => {
-                n += 1;
-                const num = String(n).padStart(2, "0");
-                return (
-                  <details className="faq-item" key={q}>
-                    <summary>
-                      <span className="faq-n">{num}</span>
-                      <span>{q}</span>
-                    </summary>
-                    <p>{a}</p>
-                  </details>
-                );
-              })}
+              <div>
+                {g.items.map(([q, a]) => {
+                  n += 1;
+                  return <FaqItem key={q} q={q} a={a} num={String(n).padStart(2, "0")} />;
+                })}
+              </div>
             </div>
           ))}
 

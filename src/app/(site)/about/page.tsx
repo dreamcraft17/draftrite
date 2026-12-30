@@ -66,12 +66,12 @@ export default function Page() {
             </ul>
           </div>
 
-          <div className="win" style={{ width: "100%" }}>
+          <div className="win win-full">
             <div className="wb"><i></i><i></i><i></i><span className="wt">draftrite / project setup</span></div>
             <div className="wmain">
               <p className="ml">Asked when you start a project</p>
               {QUESTIONS.map((item) => (
-                <div className="tk" key={item.n} style={{ flexDirection: "column", alignItems: "flex-start" }}>
+                <div className="tk lp-ask" key={item.n}>
                   <span>
                     {item.q}
                     <small>{item.a}</small>

@@ -13,16 +13,22 @@ export default function Page() {
         title="Contact us"
         lead="Questions about your account, a payment, or how Red Pen Fixer works? Send a message and we will reply as soon as we can."
       />
-      <section className="sec">
-        <div className="w g2" style={{ alignItems: "start" }}>
+      <section className="lp-sec lp-first">
+        <div className="w lp-pair">
           <ContactForm />
-          <div className="card">
-            <h3>Before you write</h3>
-            <p className="m">Many answers are already in the <Link href="/faq" style={{ color: "var(--v)", fontWeight: 600 }}>FAQ</Link>.</p>
-            <h3 className="mt2">Email</h3>
-            <p className="m">hello@example.com</p>
-            <h3 className="mt2">Helpful to include</h3>
-            <p className="m">The phone number on your account (never your OTP code) and a short description of what went wrong.</p>
+          <div className="lp-notes">
+            <div>
+              <h3>Before you write</h3>
+              <p>Many answers are already in the <Link href="/faq" className="lp-link">FAQ</Link>.</p>
+            </div>
+            <div>
+              <h3>Email</h3>
+              <p>hello@example.com</p>
+            </div>
+            <div>
+              <h3>Helpful to include</h3>
+              <p>The phone number on your account (never your OTP code) and a short description of what went wrong.</p>
+            </div>
           </div>
         </div>
       </section>
